@@ -75,8 +75,9 @@ Options:
   -b, --bot <BOT>           Upload to a specific registered bot (becomes default unless --once)
       --once                With --bot, upload once without changing the default bot
       --remove <BOT>        Remove a saved bot registration
-      --forget-pin [<BOT>]  Clear any stored PIN (prompts every upload by default)
-      --save-pin            Save the 4-digit pairing PIN in encrypted local storage
+      --forget-pin [<BOT>]  Clear any stored PIN so future uploads prompt interactively
+      --save-pin [<PIN>]    Save a 4-digit PIN (pass a PIN like `--save-pin 0000`, or use during upload)
+      --no-save-pin         Do not save the entered PIN to disk for this upload
   -p, --pin <PIN>           Provide the 4-digit Brain pairing PIN
   -s, --slot <SLOT>         Brain program slot (1-8) [default: 1]
       --after <AFTER>       Post-upload action: run | screen | none [default: screen]
@@ -91,8 +92,8 @@ Options:
 
 - **Direct USB Registration Required:** You must physically plug a USB cable into your V5 Brain (`--save`) before Bluetooth uploads are allowed.
 - **Hardware & Flash Ownership Lock:** Each registered Brain is verified by its hardware System ID and a USB-provisioned ownership key before any upload starts.
-- **Encrypted Local Store:** Registered bot data is encrypted and bound to the local machine (`~/.pros_bt_store.dat`).
-- **PIN Protection:** By default, `pros-bt` prompts for the 4-digit code displayed on your V5 Brain screen unless `--save-pin` is passed. Keep your Brain PIN private and turn off Bluetooth in Brain Settings when not uploading.
+- **Home Directory Bot Store (`~/.pros_bt_bots.json`):** Saved bot profiles and PINs are stored outside any project directory in your home folder (`~/.pros_bt_bots.json`).
+- **Automatic PIN Saving:** Once a Brain PIN is accepted (during `--save`, `--pin`, or prompt), it is saved automatically for future uploads unless `--no-save-pin` or `--forget-pin` is used. You can also set it anytime with `--save-pin 0000`. Keep your Brain PIN private and turn off Bluetooth in Brain Settings when not uploading.
 
 ---
 
