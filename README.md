@@ -1,13 +1,15 @@
 # PROS-Bluetooth-Upload
 A standalone, hardware-locked Bluetooth Low Energy (BLE) uploader for PROS V5 projects (not VEXcode).
 
-Drop the `pros-bt` binary into any PROS project root to build and upload wirelessly directly to a V5 Brain without a controller cable.
+Drop the executable for your operating system into any PROS project root to build and upload wirelessly directly to a V5 Brain without a controller cable.
 
 ---
 
 ## Included Binaries
 
-- `pros-bt` — Linux (`x86_64`) standalone closed-source executable
+- **`pros-bt-windows-x64.exe`** — Windows (`x86_64`) standalone executable
+- **`pros-bt-macos`** — macOS Universal executable (supports both Apple Silicon `arm64` and Intel `x86_64`)
+- **`pros-bt-linux-x64`** — Linux (`x86_64`) standalone executable
 
 ---
 
@@ -15,20 +17,45 @@ Drop the `pros-bt` binary into any PROS project root to build and upload wireles
 
 - [PROS CLI](https://pros.cs.purdue.edu/v5/getting-started/index.html) installed (`pros` on `PATH` or via the VS Code PROS extension)
 - A VEX V5 Brain with `Settings -> Radio -> Bluetooth` enabled
-- One-time USB cable connection to register your Brain with this computer
+- One-time USB cable connection directly to the Brain to register it with your computer
 
 ---
 
 ## Quick Start
 
-Copy `pros-bt` into the root folder of your PROS project (`chmod +x pros-bt` if needed on Linux/macOS):
+Copy the binary for your OS into your PROS project folder (optionally rename it to `pros-bt` or `pros-bt.exe`):
 
-```bash
-# 1. Register your V5 Brain once over a direct USB cable (Brain powered on, Bluetooth ON)
-./pros-bt --save "MyBot"
+### Windows (PowerShell / Command Prompt)
+```powershell
+# 1. One-time USB registration (Brain on, Bluetooth ON)
+.\pros-bt-windows-x64.exe --save "MyBot"
 
 # 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
-./pros-bt
+.\pros-bt-windows-x64.exe
+```
+
+### macOS
+```bash
+chmod +x pros-bt-macos
+# If downloaded from a browser and macOS blocks execution:
+xattr -d com.apple.quarantine pros-bt-macos 2>/dev/null || true
+
+# 1. One-time USB registration (Brain on, Bluetooth ON)
+./pros-bt-macos --save "MyBot"
+
+# 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
+./pros-bt-macos
+```
+
+### Linux
+```bash
+chmod +x pros-bt-linux-x64
+
+# 1. One-time USB registration (Brain on, Bluetooth ON)
+./pros-bt-linux-x64 --save "MyBot"
+
+# 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
+./pros-bt-linux-x64
 ```
 
 ---
