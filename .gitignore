@@ -1,0 +1,18 @@
+# Keep this public repository strictly closed-source (binaries + README only)
+src/
+target/
+legacy/
+.github/
+Cargo.toml
+Cargo.lock
+*.rs
+*.py
+*.pyc
+__pycache__/
+*.sh
+*.bat
+*.dat
+*.json
+*.enc
+.vscode/
+.DS_Store
