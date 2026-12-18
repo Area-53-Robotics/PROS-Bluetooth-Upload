@@ -15,7 +15,7 @@ Drop the executable for your operating system into any PROS project root to buil
 
 ## Requirements
 
-- [PROS CLI](https://pros.cs.purdue.edu/v5/getting-started/index.html) installed (`pros` on `PATH` or via the VS Code PROS extension)
+- [PROS CLI](https://pros.cs.purdue.edu/v5/getting-started/index.html) or the **VS Code PROS Extension** (auto-detected even outside the PROS Integrated Terminal; no separate Python install needed)
 - A VEX V5 Brain with `Settings -> Radio -> Bluetooth` enabled
 - One-time USB cable connection directly to the Brain to register it with your computer
 
@@ -32,6 +32,9 @@ Copy the binary for your OS into your PROS project folder (optionally rename it 
 
 # 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
 .\pros-bt-windows-x64.exe
+
+# Update to the latest version anytime:
+.\pros-bt-windows-x64.exe --update
 ```
 
 ### macOS
@@ -45,6 +48,9 @@ xattr -d com.apple.quarantine pros-bt-macos 2>/dev/null || true
 
 # 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
 ./pros-bt-macos
+
+# Update to the latest version anytime:
+./pros-bt-macos --update
 ```
 
 ### Linux
@@ -56,6 +62,9 @@ chmod +x pros-bt-linux-x64
 
 # 2. Unplug USB and upload wirelessly over Bluetooth (builds + uploads to Slot 1)
 ./pros-bt-linux-x64
+
+# Update to the latest version anytime:
+./pros-bt-linux-x64 --update
 ```
 
 ---
@@ -69,6 +78,7 @@ Arguments:
   [PROJECT]  PROS project directory (default: current directory)
 
 Options:
+      --update              Update this pros-bt executable directly from GitHub
       --save [<BOT_NAME>]   Register V5 Brain over direct USB and link Bluetooth
   -l, --list                List registered bots on this computer
   -u, --use <BOT>           Set the active default registered bot
@@ -79,11 +89,12 @@ Options:
       --save-pin [<PIN>]    Save a 4-digit PIN (pass a PIN like `--save-pin 0000`, or use during upload)
       --no-save-pin         Do not save the entered PIN to disk for this upload
   -p, --pin <PIN>           Provide the 4-digit Brain pairing PIN
-  -s, --slot <SLOT>         Brain program slot (1-8) [default: 1]
-      --after <AFTER>       Post-upload action: run | screen | none [default: screen]
+  -s, --slot <SLOT>         Brain program slot (1-8; defaults to project.pros or 1)
+      --after <AFTER>       Post-upload action: run | screen | none (defaults to project.pros or screen)
       --name <NAME>         Override program name on Brain
       --no-build            Skip `pros make` and upload existing binaries
   -h, --help                Print help
+  -V, --version             Print version
 ```
 
 ---
